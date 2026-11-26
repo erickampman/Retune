@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.21)   # clap-wrapper needs 3.21
 set(CMAKE_OSX_DEPLOYMENT_TARGET 26.0 CACHE STRING "macOS 26 or later")
 set(CMAKE_OSX_ARCHITECTURES arm64 CACHE STRING "Apple Silicon only")
 # C for DPF's pugl and NanoVG sources (the editor).
-project(Retune VERSION 0.9.0 LANGUAGES C CXX)
+project(Retune VERSION 0.9.1 LANGUAGES C CXX)
 if(APPLE)
     enable_language(OBJCXX)   # DPF's DistrhoUI_macOS.mm and our BackingScale_mac.mm
 endif()

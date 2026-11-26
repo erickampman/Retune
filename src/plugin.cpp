@@ -39,7 +39,7 @@
 #include "uw/ump/Ump.h"
 
 #ifndef RETUNE_VERSION_STRING
-#define RETUNE_VERSION_STRING "0.1.0"
+#define RETUNE_VERSION_STRING "0.9.1"
 #endif
 
 namespace {

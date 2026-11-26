@@ -5,6 +5,8 @@ All notable changes to Retune. Versions follow the git tags; the format is
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-11-26
+
 ### Changed
 
 - The AUv2 is built with Unlikelyware's fork of clap-wrapper and sends MIDI 2.0 to a host that takes
