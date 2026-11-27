@@ -73,16 +73,26 @@ The Unlikelyware synths ([PlainOldSynth](https://github.com/erickampman/PlainOld
   only the shifted note. It goes out on the key below its pitch, which is the original's own key,
   and a channel can't sound one key twice. Hosts that send CLAP notes (Bitwig) play both. Shifts of
   a semitone or more play both everywhere.
+- **The VST3 shows as an instrument** (a VST3i in REAPER). VST3 has no category for MIDI effects,
+  so the wrapper files it as one. It still works as a note effect: put it in the track's FX chain
+  before the synth.
+- **The AUv2 does nothing in REAPER.** REAPER doesn't pass on an AU MIDI effect's output; use
+  the CLAP or the VST3 there. The AUv2 is for Logic's MIDI FX slot.
 
 ## Installing
 
-The download holds `Retune.clap`. Put it in your CLAP folder (create the folder if it isn't there),
-then rescan plugins in your host:
+The download holds `Retune.clap`, `Retune.vst3` and, on macOS, `Retune.component` (AUv2). Put each
+one you need in its format's folder (create the folder if it isn't there), then rescan plugins in
+your host:
 
-| | Linux | macOS |
-|---|---|---|
-| For you | `~/.clap` | `~/Library/Audio/Plug-Ins/CLAP` |
-| For every user | `/usr/lib/clap` | `/Library/Audio/Plug-Ins/CLAP` |
+| Format | Linux, for you | Linux, every user | macOS, for you | macOS, every user |
+|---|---|---|---|---|
+| CLAP | `~/.clap` | `/usr/lib/clap` | `~/Library/Audio/Plug-Ins/CLAP` | `/Library/Audio/Plug-Ins/CLAP` |
+| VST3 | `~/.vst3` | `/usr/lib/vst3` | `~/Library/Audio/Plug-Ins/VST3` | `/Library/Audio/Plug-Ins/VST3` |
+| AUv2 | — | — | `~/Library/Audio/Plug-Ins/Components` | `/Library/Audio/Plug-Ins/Components` |
+
+The `.vst3` and `.component` are bundles (folders): move each one whole. In Logic, the `.component`
+goes in the MIDI FX slot.
 
 On macOS, `~/Library` is hidden in Finder: Go ▸ Go to Folder opens it.
 
