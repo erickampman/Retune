@@ -26,6 +26,7 @@
 
 #include "EmbeddedResources.hpp"   // build-time: the logo's and the help page's bytes
 #include "HelpButton.hpp"
+#include "uw/dgl/VersionText.hpp"   // uw-core: the version in the header
 #include "Logo.hpp"
 #include "RetuneCore.h"
 #include "Toggle.hpp"
@@ -130,7 +131,10 @@ protected:
         textAlign(ALIGN_LEFT | ALIGN_MIDDLE);
         fontSize(22 * s);
         fillColor(kAccent);
-        text(fTitleX, 22 * s, "Retune", nullptr);
+        const float end = text(fTitleX, 22 * s, "Retune", nullptr);
+        // The version (uw-core's cmake/UwVersion.cmake), before Dry: a dev build shows its commit.
+        DGL_NAMESPACE::uwversion::drawAt(*this, end + 10 * s, 23 * s, "v" RETUNE_VERSION_DISPLAY, 12 * s,
+                                         static_cast<float>(fDry->getAbsoluteX()) - 10 * s, Color(110, 114, 122));
     }
     void onResize(const ResizeEvent& ev) override {
         UI::onResize(ev);

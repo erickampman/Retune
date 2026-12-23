@@ -20,6 +20,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # RETUNE_UW_CORE_DIR points at another uw-core clone (e.g. ../uw-core) to build
 # against a change that isn't pushed and pinned yet.
 set(RETUNE_UW_CORE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/uw-core" CACHE PATH "uw-core source")
+# The version the editor's header shows: project(VERSION) with `git describe` added
+# (uw-core's cmake/UwVersion.cmake), so a dev build differs from a release built on its tag.
+# RETUNE_VERSION_STRING stays the plain number, for the CLAP descriptor.
+include("${RETUNE_UW_CORE_DIR}/cmake/UwVersion.cmake")
+uw_version_string(RETUNE_VERSION_DISPLAY "${PROJECT_VERSION}")
+message(STATUS "${PROJECT_NAME} version (shown): ${RETUNE_VERSION_DISPLAY}")
+# Only the editor's file gets it, so a commit (which configures again) rebuilds that file alone.
+set_property(SOURCE src/UI/RetuneUI.cpp APPEND PROPERTY COMPILE_DEFINITIONS RETUNE_VERSION_DISPLAY="${RETUNE_VERSION_DISPLAY}")
 set(UW_CORE_UMP_ONLY ON CACHE BOOL "" FORCE)
 set(UW_CORE_TESTS OFF CACHE BOOL "" FORCE)
 # uw::clap-notes (ClapNoteRemap, the CLAP note dialect) builds against Retune's own CLAP SDK.
