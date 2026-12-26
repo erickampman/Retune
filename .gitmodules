@@ -15,3 +15,6 @@
 [submodule "external/dpf"]
 	path = external/dpf
 	url = https://github.com/erickampman/DPF.git
+[submodule "external/uw-ui"]
+	path = external/uw-ui
+	url = https://github.com/erickampman/uw-ui.git

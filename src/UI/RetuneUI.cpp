@@ -25,13 +25,15 @@
 #include <vector>
 
 #include "EmbeddedResources.hpp"   // build-time: the logo's and the help page's bytes
-#include "HelpButton.hpp"
-#include "uw/dgl/VersionText.hpp"   // uw-core: the version in the header
-#include "Logo.hpp"
 #include "RetuneCore.h"
-#include "Toggle.hpp"
 #include "Views.hpp"
 #include "plugin_gui.h"
+#include "uw/dgl/HelpWindow.hpp"    // uw-core: the help page in its own window
+#include "uw/dgl/VersionText.hpp"   // uw-core: the version in the header
+#include "uw/ui/BackingScale.hpp"
+#include "uw/ui/HelpButton.hpp"
+#include "uw/ui/Logo.hpp"
+#include "uw/ui/Toggle.hpp"
 
 START_NAMESPACE_DISTRHO
 
@@ -67,11 +69,7 @@ public:
                                        EmbeddedResources::Unlikelyware_Final_ColorDataSize);
         fDial = std::make_unique<ShiftDial>(this, this);
         fDial->setAccent(kAccent);
-        // help.md shows the logo as "Unlikelyware.png".
-        fHelp = std::make_unique<HelpButton>(this, "Retune Help",
-            EmbeddedResources::helpData, EmbeddedResources::helpDataSize,
-            std::vector<DGL_NAMESPACE::uwhelp::Image>{{"Unlikelyware.png", EmbeddedResources::Unlikelyware_Final_ColorData,
-                                                       EmbeddedResources::Unlikelyware_Final_ColorDataSize}});
+        fHelp = std::make_unique<HelpButton>(this, [this] { openHelp(); });
         fDry = std::make_unique<Toggle>(this, this);
         fDry->setId(RT_PARAM_DRY);
         fDry->setLabel("Dry: the originals too");
@@ -169,6 +167,13 @@ private:
         if (fDial) fDial->setShift(p.divisions, p.octaves, p.steps);
     }
 
+    // The help page, in a window of its own. help.md shows the logo as "Unlikelyware.png".
+    void openHelp() {
+        fHelpWindow.open(*this, "Retune Help", EmbeddedResources::helpData, EmbeddedResources::helpDataSize,
+                         {{"Unlikelyware.png", EmbeddedResources::Unlikelyware_Final_ColorData,
+                           EmbeddedResources::Unlikelyware_Final_ColorDataSize}});
+    }
+
     void layout() {
         const int   W = static_cast<int>(getWidth()), H = static_cast<int>(getHeight());
         const float s = scale();
@@ -198,6 +203,7 @@ private:
     std::unique_ptr<ShiftDial> fDial;
     std::unique_ptr<Toggle>    fDry;
     std::unique_ptr<HelpButton> fHelp;
+    DGL_NAMESPACE::uwhelp::HelpOpener fHelpWindow;   // while the editor is open
     std::unique_ptr<Logo>      fLogo;
     bool                       fHasFont           = false;
     bool                       fInitialSizeNudged = false;
@@ -231,15 +237,11 @@ struct GuiState {
 #endif
 };
 
-#ifdef __APPLE__
-extern "C" double rt_gui_backing_scale(uintptr_t nsView);   // BackingScale_mac.mm
-#endif
-
 // Host units → pixels: on macOS the backing scale of the window the editor is in now (DPF caches
 // its own once, maybe from the wrong screen); on X11 the sizes are pixels already.
 double liveScale(const GuiState* gui) {
 #ifdef __APPLE__
-    return rt_gui_backing_scale(gui->parentWindow);
+    return uw_ui_backing_scale(gui->parentWindow);
 #else
     (void)gui;
     return 1.0;

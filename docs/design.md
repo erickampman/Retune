@@ -100,7 +100,8 @@ Retune/
   src/RetuneCore.{h,cpp} pure C++, no CLAP: shift maths, latch table, over uw::MidiMessage
   src/plugin.cpp         clap_entry, note ports (in + out), params, state, the editor's edits
   src/plugin_gui.h       the seam between the plugin and its editor
-  src/UI/                the editor: RetuneUI.cpp, Views.hpp (the dial) and the house logo
+  src/UI/                the editor: RetuneUI.cpp and Views.hpp (the dial)
+  external/uw-ui         submodule: the house widgets (the logo, Help, Dry's checkbox)
   resources/             the logo and the help page (help.md, and help.html built from it), embedded
                          at build time
   test/                  core unit tests + a headless host test that dlopens the .clap
@@ -158,8 +159,8 @@ Asked for "a custom UI, similar to NoteGran's", so it is NoteGran's editor cut d
   window built by hand with `UIExporter`; the CLAP entry point stays ours. The plugin and the editor
   meet only at `src/plugin_gui.h` (`rt_*`). macOS and Linux (X11), embedded windows only. The editor
   is in every format: the .clap and the clap-wrapper VST3 and AUv2.
-- **NoteGran's look:** its charcoal family and the Unlikelyware logo (`Logo`, from NoteGran's widget
-  kit), with Retune's own accent, a leaf green.
+- **NoteGran's look:** its charcoal family and the Unlikelyware logo (`Logo`, from the house
+  widget kit, uw-ui), with Retune's own accent, a leaf green.
 - **One dial, 520 × 560,** resizable at that ratio from 0.8× (2026-11-03, after a first try with
   knobs and a keyboard of held notes, in 841b0e5). Every parameter is a ring round one centre, named
   just inside its top, its handle carrying its value:

@@ -120,6 +120,7 @@ Pass these to the first command (`cmake -B build ... -DNAME=VALUE`).
 | `RETUNE_BUILD_AUV2` | `ON` on macOS, `OFF` elsewhere | Build `Retune.component`, an AUv2 MIDI effect (`aumi Rtun nLKL`), through clap-wrapper. **macOS only**. The first configure downloads Apple's AudioUnitSDK; `-DAUDIOUNIT_SDK_ROOT=...` uses a local copy. |
 | `RETUNE_DIALECT_LOG` | `OFF` | A diagnostic plugin that logs the host's note dialects and every incoming note event. Leave it off for normal use. |
 | `RETUNE_UW_CORE_DIR` | `external/uw-core` | Build against another uw-core clone (below). |
+| `RETUNE_UW_UI_DIR` | `external/uw-ui` | Build against another uw-ui clone, the same way. |
 
 clap-wrapper is Unlikelyware's fork (github.com/erickampman/clap-wrapper, `unlikelyware` branch, from
 v0.16.0), whose AUv2 asks the host for MIDI 2.0 and passes MIDI 2.0 output whole: inside it Retune

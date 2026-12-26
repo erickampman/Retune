@@ -7,7 +7,7 @@ set(CMAKE_OSX_ARCHITECTURES arm64 CACHE STRING "Apple Silicon only")
 # C for DPF's pugl and NanoVG sources (the editor).
 project(Retune VERSION 0.9.5 LANGUAGES C CXX)
 if(APPLE)
-    enable_language(OBJCXX)   # DPF's DistrhoUI_macOS.mm and our BackingScale_mac.mm
+    enable_language(OBJCXX)   # DPF's DistrhoUI_macOS.mm and uw-ui's BackingScale_mac.mm
 endif()
 
 # The core is linked into the .clap, a shared module (M2), so it must be position-independent.
@@ -33,6 +33,12 @@ set(UW_CORE_TESTS OFF CACHE BOOL "" FORCE)
 # uw::clap-notes (ClapNoteRemap, the CLAP note dialect) builds against Retune's own CLAP SDK.
 set(UW_CORE_CLAP_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/clap/include" CACHE PATH "" FORCE)
 add_subdirectory(${RETUNE_UW_CORE_DIR} uw-core)
+
+# --- uw-ui (git submodule): the editor's widgets, header-only --------------------------------
+# RETUNE_UW_UI_DIR points at another uw-ui clone, as RETUNE_UW_CORE_DIR does. Its README has
+# the knobs' settings (UW_UI_KNOBS and so on); this uses the defaults.
+set(RETUNE_UW_UI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/uw-ui" CACHE PATH "uw-ui source")
+add_subdirectory("${RETUNE_UW_UI_DIR}" "${CMAKE_BINARY_DIR}/uw-ui" EXCLUDE_FROM_ALL)
 
 # --- core: Retune's rules over uw::ump, no CLAP ----------------------------------------------
 add_library(retune_core STATIC src/RetuneCore.cpp)
@@ -91,14 +97,11 @@ function(retune_add_plugin_sources TARGET_NAME)
         "${DPF_ROOT_DIR}/distrho/src/DistrhoUI.cpp" "${DPF_ROOT_DIR}/distrho/src/DistrhoUtils.cpp")
     target_include_directories(${TARGET_NAME} PRIVATE external/clap/include src src/UI
         "${CMAKE_BINARY_DIR}/generated" "${DPF_ROOT_DIR}/distrho")
-    target_link_libraries(${TARGET_NAME} PRIVATE retune_core uw::clap-notes dgl-opengl)
+    target_link_libraries(${TARGET_NAME} PRIVATE retune_core uw::clap-notes uw::ui dgl-opengl)
     target_compile_definitions(${TARGET_NAME} PRIVATE RETUNE_VERSION_STRING="${PROJECT_VERSION}"
         DISTRHO_PLUGIN_TARGET_CLAP DISTRHO_IS_STANDALONE=0
         $<$<BOOL:${RETUNE_DIALECT_LOG}>:RETUNE_DIALECT_LOG>)
     dpf__add_plugin_specific_ui_sources(${TARGET_NAME} FALSE)   # macOS: DistrhoUI_macOS.mm
-    if(APPLE)
-        target_sources(${TARGET_NAME} PRIVATE src/UI/BackingScale_mac.mm)   # the window's live Retina scale
-    endif()
     set_target_properties(${TARGET_NAME} PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
     if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClang")
         set_source_files_properties(src/plugin.cpp TARGET_DIRECTORY ${TARGET_NAME}

@@ -25,11 +25,12 @@ AUv2 build, also run `auval -v aumi Rtun nLKL`.
 - **Real time.** No allocation, locks or threads on the audio thread.
 - **UMP code comes from uw-core** (`uw::ump`, `uw::clap`); Retune writes no UMP parsing of its own.
 
-## Changing uw-core
+## Changing uw-core or uw-ui
 
 A change Retune needs from uw-core is committed and pushed there first, then the pin
 (`external/uw-core`) moves here. `git config push.recurseSubmodules check` makes git refuse a pin
-uw-core's remote doesn't have yet.
+uw-core's remote doesn't have yet. The editor's widgets come from uw-ui, and a change to one
+goes there first in the same way.
 
 ## Layout
 
@@ -40,6 +41,7 @@ test/                 RetuneCoreTests (the shift) and RetuneClapTests (the built
 tools/fetch_deps.sh   fetches the submodules
 external/clap         CLAP headers (submodule)
 external/uw-core      uw-core (submodule), built UMP-only
+external/uw-ui        uw-ui (submodule): the editor's widgets
 external/clap-wrapper free-audio's clap-wrapper (submodule): the VST3 and AUv2 builds
 external/vst3sdk      Steinberg VST3 SDK (submodule; only the parts the build uses)
 ```

@@ -14,7 +14,7 @@ Retune is MIT licensed (see the LICENSE file). Its plugins contain the component
 | [VST3 SDK](https://github.com/steinbergmedia/vst3sdk) | v3.8.0_build_66 | MIT | the VST3 plugin (through clap-wrapper) |
 | [AudioUnitSDK](https://github.com/apple/AudioUnitSDK) | 1.1.0 | Apache-2.0 | the AUv2 plugin on macOS; clap-wrapper downloads it when configuring |
 
-Also from Unlikelyware, under the same MIT license: uw-core.
+Also from Unlikelyware, under the same MIT license: uw-core and uw-ui.
 
 On Linux it links X11 and OpenGL, from the user's system and not included here.
 
