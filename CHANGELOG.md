@@ -5,6 +5,8 @@ All notable changes to Retune. Versions follow the git tags; the format is
 
 ## [Unreleased]
 
+## [0.9.6] - 2027-01-01
+
 ### Changed
 
 - The editor's logo, Help button and Dry switch come from uw-ui, the code the other products' editors
